@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User trading environment preferences, isolated demo account balance, leverage, and risk guardrails.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "environmentMode": { "type": "string", "enum": ["DEMO", "REAL_READ_ONLY"] },
+        "demoBalanceUsd": { "type": "number", "description": "Isolated virtual USD balance for Demo simulation" },
+        "demoLeverage": { "type": "integer", "description": "Demo leverage multiplier (50, 100, 200, 500)" },
+        "exnessAccountType": { "type": "string", "enum": ["RAW_SPREAD", "STANDARD"] },
+        "maxDailyLossPct": { "type": "number", "description": "Daily drawdown alert threshold %" },
+        "maxRiskPerTradePct": { "type": "number", "description": "Maximum risk per simulated trade %" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "environmentMode", "demoBalanceUsd", "demoLeverage", "exnessAccountType", "maxDailyLossPct", "maxRiskPerTradePct", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Tracked financial instrument in user's watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "assetClass": { "type": "string", "enum": ["FOREX", "CRYPTO", "COMMODITY", "INDEX"] },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "displayName", "assetClass", "pinned", "createdAt", "updatedAt"]
+    },
+    "DemoPosition": {
+      "title": "DemoPosition",
+      "description": "Strictly isolated virtual simulated trade position with spread and commission modeling.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "side": { "type": "string", "enum": ["BUY", "SELL"] },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "lotSize": { "type": "number" },
+        "entryPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "spreadCostUsd": { "type": "number" },
+        "commissionUsd": { "type": "number" },
+        "realizedPnlUsd": { "type": "number" },
+        "accountType": { "type": "string", "enum": ["RAW_SPREAD", "STANDARD"] },
+        "environmentTag": { "type": "string", "enum": ["DEMO"] },
+        "closeReason": { "type": "string", "enum": ["MANUAL", "STOP_LOSS", "TAKE_PROFIT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "closedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "side", "status", "lotSize", "entryPrice", "spreadCostUsd", "commissionUsd", "realizedPnlUsd", "accountType", "environmentTag", "createdAt", "updatedAt"]
+    },
+    "AiSignalRecord": {
+      "title": "AiSignalRecord",
+      "description": "Persisted explainable AI educational signal for historical performance tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "timeframe": { "type": "string", "enum": ["5m", "15m", "1h", "1d"] },
+        "action": { "type": "string", "enum": ["BUY", "SELL", "HOLD"] },
+        "confidence": { "type": "integer" },
+        "marketCondition": { "type": "string", "enum": ["BULLISH", "BEARISH", "NEUTRAL", "VOLATILE"] },
+        "entryReferencePrice": { "type": "number" },
+        "suggestedStopLoss": { "type": "number" },
+        "suggestedTakeProfit": { "type": "number" },
+        "rationale": { "type": "string" },
+        "indicatorsSummary": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["PENDING", "HIT_TP", "HIT_SL", "INVALIDATED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "timeframe", "action", "confidence", "marketCondition", "entryReferencePrice", "suggestedStopLoss", "suggestedTakeProfit", "rationale", "indicatorsSummary", "outcome", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Trader execution and analysis journal record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "direction": { "type": "string", "enum": ["LONG", "SHORT", "OBSERVATION"] },
+        "setupTag": { "type": "string" },
+        "notes": { "type": "string" },
+        "emotion": { "type": "string", "enum": ["DISCIPLINED", "CONFIDENT", "CAUTIOUS", "FOMO", "FEARFUL"] },
+        "disciplineScore": { "type": "integer" },
+        "pnlUsd": { "type": "number" },
+        "environmentTag": { "type": "string", "enum": ["DEMO", "REAL_ANALYSIS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "direction", "setupTag", "notes", "emotion", "disciplineScore", "environmentTag", "createdAt", "updatedAt"]
+    },
+    "PriceAlert": {
+      "title": "PriceAlert",
+      "description": "User-configured market price, RSI, or AI signal alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "condition": { "type": "string", "enum": ["PRICE_ABOVE", "PRICE_BELOW", "RSI_OVERBOUGHT", "RSI_OVERSOLD", "AI_SIGNAL"] },
+        "threshold": { "type": "number" },
+        "active": { "type": "boolean" },
+        "triggered": { "type": "boolean" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "condition", "threshold", "active", "triggered", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User-scoped trading environment and risk preferences."
+    },
+    "/users/{userId}/watchlist/{symbolId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User-scoped watched symbols."
+    },
+    "/users/{userId}/demo_positions/{positionId}": {
+      "schema": { "$ref": "#/entities/DemoPosition" },
+      "description": "User-scoped strictly isolated DEMO simulated positions."
+    },
+    "/users/{userId}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/AiSignalRecord" },
+      "description": "User-scoped AI educational signal history."
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User-scoped trading journal entries."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PriceAlert" },
+      "description": "User-scoped market and indicator alerts."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ANDRAX",
+  "description": "Enterprise AI trading intelligence platform featuring live market feeds, technical indicators, explainable educational signals, and isolated Exness-style demo simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

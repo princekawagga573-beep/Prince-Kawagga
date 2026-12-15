@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ANDRAX</string>
+    <string name="tagline_platform">Institutional AI Trading Intelligence</string>
+    <string name="env_demo_label">DEMO</string>
+    <string name="env_real_readonly_label">REAL • READ-ONLY</string>
+    <string name="educational_disclaimer">Educational market analysis only. Not financial advice. Real-money execution is disabled.</string>
+    <string name="real_readonly_banner">Real Environment is strictly Read-Only Market Intelligence. ANDRAX never executes real-money orders or collects brokerage passwords.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="retry_live_feed">Retry Live Feed</string>
+</resources>
